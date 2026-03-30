@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>AkweDev — akweeeent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --accent: #D4AF37;
+            --accent-glow: rgba(212, 175, 55, 0.3);
+            --bg: #0A0A0A;
+            --surface: #141414;
+            --surface-light: #1E1E1E;
+            --text: #FFFFFF;
+            --text-secondary: #A0A0A0;
+            --border: #2A2A2A;
+        }
+
+        body.dark {
+            --bg: var(--tg-theme-bg-color, #0A0A0A);
+            --surface: var(--tg-theme-secondary-bg-color, #141414);
+            --text: var(--tg-theme-text-color, #FFFFFF);
+            --text-secondary: var(--tg-theme-hint-color, #A0A0A0);
+        }
+
+        body.light {
+            --bg: #F5F5F5;
+            --surface: #FFFFFF;
+            --surface-light: #F0F0F0;
+            --text: #1A1A1A;
+            --text-secondary: #666666;
+            --border: #E0E0E0;
+            --accent: #B8860B;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            background: linear-gradient(135deg, var(--accent), #F3D03E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0A0A0A;
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .nick {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--surface-light);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title span {
+            font-size: 24px;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .service-card:active {
+            transform: scale(0.98);
+        }
+
+        .service-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .service-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .service-desc {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .order-btn {
+            background: var(--accent);
+            color: #0A0A0A;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .order-btn:active {
+            opacity: 0.8;
+            transform: scale(0.95);
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border-radius: 16px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 14px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-question .icon {
+            font-size: 20px;
+            transition: transform 0.2s;
+        }
+
+        .faq-item.open .faq-question .icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 16px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .faq-item.open .faq-answer {
+            padding: 0 16px 14px;
+            max-height: 200px;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border-radius: 44px;
+            font-weight: 600;
+            font-size: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0A0A0A;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-funpay {
+            background: #FF6B00;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 32px 0 16px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .skeleton {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .skeleton-item {
+            background: var(--surface-light);
+            border-radius: 16px;
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="skeleton" id="skeleton">
+    <div class="skeleton-item" style="height: 88px; width: 88px; border-radius: 50%; margin: 0 auto;"></div>
+    <div class="skeleton-item" style="height: 28px; width: 60%; margin: 0 auto;"></div>
+    <div class="skeleton-item" style="height: 80px;"></div>
+    <div class="skeleton-item" style="height: 80px;"></div>
+    <div class="skeleton-item" style="height: 80px;"></div>
+</div>
+
+<div class="container" id="app" style="display: none;">
+    <div class="header">
+        <div class="avatar">AD</div>
+        <div class="name">AkweDev</div>
+        <div class="nick">@akweeeent</div>
+        <div class="badge">⚡ game dev | cheating software</div>
+        <div class="desc">оффсеты | софт | imgui меню</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            <span>🎯</span> Услуги
+        </div>
+        <div id="servicesContainer"></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            <span>❓</span> Частые вопросы
+        </div>
+        <div id="faqContainer"></div>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-funpay" id="funpayMainBtn">🛒 Все услуги на FunPay</button>
+        <button class="btn btn-primary" id="contactBtn">📩 Написать akweeeent</button>
+        <button class="btn btn-secondary" id="shareBtn">🔗 Поделиться</button>
+    </div>
+
+    <div class="footer">
+        © AkweDev 2026
+    </div>
+</div>
+
+<script>
+    const tg = window.Telegram?.WebApp;
+    
+    const FUNPAY_LINKS = {
+        offsets: 'https://funpay.com/lots/offerEdit?node=1093&offer=66743476',
+        functions: 'https://funpay.com/lots/offerEdit?node=1093&offer=66743569',
+        imgui: 'https://funpay.com/lots/offerEdit?node=1093&offer=66743397'
+    };
+
+    const services = [
+        {
+            name: 'Оффсеты для читов',
+            price: '350 ₽',
+            desc: 'актуальные смещения для Standoff 2 и других игр',
+            link: FUNPAY_LINKS.offsets
+        },
+        {
+            name: 'Создание функций',
+            price: 'договорная',
+            desc: 'aimbot, esp, wallhack и любые другие функции',
+            link: FUNPAY_LINKS.functions
+        },
+        {
+            name: 'ImGui меню',
+            price: 'договорная',
+            desc: 'кастомное меню под твой софт',
+            link: FUNPAY_LINKS.imgui
+        }
+    ];
+
+    const faq = [
+        {
+            q: 'Как заказать?',
+            a: 'Выбери услугу → нажми "Перейти" → оплата через FunPay. После оплаты я свяжусь с тобой в Telegram.'
+        },
+        {
+            q: 'Способы оплаты?',
+            a: 'Только через FunPay (безопасная сделка). Все офферы уже созданы, просто переходи и оплачивай.'
+        },
+        {
+            q: 'Сроки выполнения?',
+            a: 'Оффсеты — до 24 часов. Функции/меню — от 2 дней, в зависимости от сложности.'
+        }
+    ];
+
+    function init() {
+        if (tg) {
+            tg.expand();
+            tg.ready();
+            if (tg.colorScheme === 'dark') {
+                document.body.classList.add('dark');
+                document.body.classList.remove('light');
+            } else {
+                document.body.classList.add('light');
+                document.body.classList.remove('dark');
+            }
+            window.haptic = (type = 'light') => {
+                if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type);
+            };
+        } else {
+            window.haptic = () => {};
+            document.body.classList.add('light');
+        }
+        
+        renderServices();
+        renderFAQ();
+        bindEvents();
+        
+        setTimeout(() => {
+            document.getElementById('skeleton').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+        }, 600);
+    }
+    
+    function renderServices() {
+        const container = document.getElementById('servicesContainer');
+        container.innerHTML = services.map(s => `
+            <div class="service-card" data-link="${s.link}">
+                <div class="service-info">
+                    <h3>${s.name}</h3>
+                    <div class="service-price">${s.price}</div>
+                    <div class="service-desc">${s.desc}</div>
+                </div>
+                <button class="order-btn" data-link="${s.link}">Перейти</button>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.order-btn, .service-card').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const link = el.closest('.service-card')?.getAttribute('data-link') || 
+                             el.getAttribute('data-link');
+                if (link) openLink(link);
+                haptic('medium');
+            });
+        });
+    }
+    
+    function renderFAQ() {
+        const container = document.getElementById('faqContainer');
+        container.innerHTML = faq.map((item, idx) => `
+            <div class="faq-item" data-idx="${idx}">
+                <div class="faq-question">
+                    ${item.q}
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">${item.a}</div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('open');
+                haptic('light');
+            });
+        });
+    }
+    
+    function bindEvents() {
+        document.getElementById('funpayMainBtn').addEventListener('click', () => {
+            openLink('https://funpay.com/users/akweeeent');
+            haptic('medium');
+        });
+        document.getElementById('contactBtn').addEventListener('click', () => {
+            openLink('https://t.me/akweeeent2');
+            haptic('medium');
+        });
+        document.getElementById('shareBtn').addEventListener('click', shareApp);
+    }
+    
+    function openLink(url) {
+        if (!url) return;
+        if (tg) tg.openLink(url);
+        else window.open(url, '_blank');
+    }
+    
+    function shareApp() {
+        const url = 'https://t.me/AkweDevBot';
+        if (tg && tg.shareToStory) {
+            tg.shareToStory('https://placehold.co/400x400', {
+                text: '🎮 AkweDev — читы, оффсеты, софт под заказ!',
+                widget_link: { url, name: 'AkweDev' }
+            });
+        } else {
+            navigator.clipboard?.writeText(url);
+            if (tg) tg.showAlert('Ссылка на бота скопирована');
+            else alert('Ссылка скопирована: ' + url);
+        }
+    }
+    
+    init();
+</script>
+</body>
+</html>
